@@ -21,7 +21,7 @@
     "software": "Adobe Illustrator, Adobe Photoshop",
     "featured": true,
     "visible": true,
-    "order": 1
+    "order": 2
   },
   {
     "title": "HONEY BEAR",
@@ -52,6 +52,18 @@
     "software": "Adobe Illustrator, Adobe Photoshop",
     "featured": true,
     "visible": false,
-    "order": 2
+    "order": 3
+  },
+  {
+    "title": "JIMMY’S — Brand Identity & Retail Interior Design",
+    "category": "Architecture",
+    "description": "An integrated retail design proposal for JIMMY’S Smoke Shop in New Britain, Connecticut, USA. The project encompasses brand identity development, architectural planning, interior design, environmental graphics, and 3D visualization, creating a cohesive connection between visual identity and physical space.\n\nDeveloped as part of T Lines Design & Build.",
+    "concept": "Inspired by 1950s Americana and classic American roadside culture, the design brings nostalgic visual elements into a contemporary retail environment.\n\nBold red accents, deep navy tones, warm wood finishes, checkerboard patterns, vintage signage, and suspended metal structures establish a distinctive visual and spatial identity.\n\nThe design integrates functional zoning, customer circulation, merchandise displays, lighting, and branded environmental graphics to balance commercial functionality with a memorable retail experience.",
+    "year": "2026",
+    "client": "JIMMY’S — 64 West Main Street, New Britain, CT, USA",
+    "software": "Adobe Illustrator, Adobe Photoshop, AutoCAD, SketchUp, Lumion",
+    "featured": true,
+    "visible": true,
+    "order": 1
   }
 ]
