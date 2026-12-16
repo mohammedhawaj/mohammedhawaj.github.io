@@ -1,0 +1,34 @@
+media:
+  input: images/projects
+  output: /images/projects
+  categories: [image]
+  rename: safe
+content:
+  - name: projects
+    label: Projects
+    type: file
+    path: projects.json
+    format: json
+    list: true
+    fields:
+      - {name: title, label: Project Name, type: string, required: true}
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values: [Brand Identity, Graphic Design, Retail Graphics, Packaging, Architecture, Interior Design, Visualization, Other]
+      - {name: cover, label: Cover Image, type: image}
+      - name: gallery
+        label: Project Gallery
+        type: image
+        options:
+          multiple: true
+      - {name: description, label: Description, type: text}
+      - {name: concept, label: Design Concept, type: text}
+      - {name: year, label: Year, type: string}
+      - {name: client, label: Client, type: string}
+      - {name: software, label: Software, type: string}
+      - {name: featured, label: Featured Project, type: boolean, default: false}
+      - {name: visible, label: Show on Website, type: boolean, default: true}
+      - {name: order, label: Display Order, type: number, default: 10}

@@ -1750,6 +1750,27 @@ img{
 
 }
 
+
+/* CMS PROJECTS */
+.project-section { margin-top: 45px; }
+.architecture .project-section { margin-top: 100px; }
+.project-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 45px 30px; padding-top: 30px; }
+.project-card { min-width: 0; border-bottom: 1px solid var(--line-dark); padding-bottom: 25px; }
+.project-cover { aspect-ratio: 16/10; background: var(--cream-soft); overflow: hidden; }
+.project-cover img { width:100%; height:100%; object-fit:contain; }
+.project-meta { display:flex; gap:12px; flex-wrap:wrap; font-size:10px; text-transform:uppercase; letter-spacing:.12em; color:#66635d; margin:18px 0 10px; }
+.project-card h3 { font-family:var(--display); font-weight:600; font-size:clamp(26px,3vw,46px); line-height:1; letter-spacing:-.045em; margin-bottom:12px; }
+.project-card p { font-size:14px; line-height:1.7; color:#66635d; white-space:pre-line; overflow-wrap:anywhere; }
+.project-card details { margin-top:20px; }
+.project-card summary { cursor:pointer; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; padding:12px 0; }
+.project-card details p { margin-bottom:14px; }
+.project-gallery { display:grid; gap:14px; }
+.project-gallery img { width:100%; height:auto; background:var(--cream-soft); }
+.project-empty { grid-column:1/-1; min-height:220px; display:grid; align-content:center; gap:12px; border-bottom:1px solid var(--line-dark); }
+.project-empty h3 { font-family:var(--display); font-size:clamp(36px,6vw,90px); font-weight:600; letter-spacing:-.065em; line-height:.95; }
+.project-empty p { color:#66635d; font-size:14px; }
+@media(max-width:800px){ .project-grid { grid-template-columns:1fr; gap:35px; } }
+
 </style>
 </head>
 
@@ -1936,30 +1957,9 @@ img{
   </div>
 
 
-  <div class="work-placeholder reveal">
-
-
-    <h2>
-
-      SELECTED<br>
-      PROJECTS.
-
-    </h2>
-
-
-    <p>
-
-      A curated collection of
-      brand identity, retail graphics,
-      visual communication and
-      architectural projects will
-      live here.
-
-    </p>
-
-
+  <div class="project-section">
+    <div id="selected-projects" class="project-grid" aria-live="polite"></div>
   </div>
-
 
 </section>
 
@@ -2052,7 +2052,7 @@ img{
   <section id="what-they-say" class="recommendations-section-el">
     <div class="small-label">Endorsements / 03</div>
     <h2 style="font-family: var(--display); font-size: clamp(40px,5.4vw,88px); font-weight: 500; margin-top: 20px; letter-spacing: -.055em; color: var(--cream);">What They Say.</h2>
-    
+
     <div class="testimonials-power-grid">
       <!-- Card 1: Dr. Amal Sobhieh -->
       <div class="testimonial-card-item">
@@ -2502,65 +2502,17 @@ img{
 
 
       <div class="arch-row">
-
-        <span>05</span>
-
-        <strong>
-                    Diagrams & Presentation
-        </strong>
-
-        <small>
-          Layout / Visual Communication
-        </small>
-
-        <!-- حاوية مصححة بالكامل تجعل العرض عريضاً ومريحاً -->
-        <div class="koag-case-study" style="width: 100%; margin-top: 35px; display: block; clear: both; text-align: left; float: none;">
-          
-          <h4 style="font-family: var(--display); font-size: clamp(1.1rem, 2vw, 1.3rem); font-weight: 500; color: var(--cream); letter-spacing: -0.01em; text-transform: uppercase; margin-bottom: 20px;">
-            Featured Case Study: KOAG Social Housing Presentation
-          </h4>
-
-          <!-- حاوية الصورة مع حماية أبعادها من الانضغاط -->
-          <div style="background: var(--black-soft); padding: 12px; border: 1px solid var(--line-light); width: 100%; max-width: 650px; margin-bottom: 25px; box-sizing: border-box; display: block;">
-            <!-- تأكد من كتابة اسم الصورة الفعلي المرفوع على غيت هاب بدلاً من image_GJeN6n.png -->
-            <img src="image_GJeN6n.png" alt="KOAG Social Housing Presentation Board" style="width: 100%; height: auto; display: block; max-width: 100%;" />
-          </div>
-
-          <!-- النصوص عريضة وموزعة بشكل مريح -->
-          <div style="max-width: 650px; font-family: var(--body); color: var(--gray); font-size: 14px; line-height: 1.7; display: block;">
-            <p style="margin-bottom: 18px;">
-              <strong style="color: var(--cream); text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em; display: block; margin-bottom: 5px;">Context</strong>
-              An academic presentation board created as part of the Housing Course at university, demonstrating the ability to research, analyze, and visually breakdown large-scale residential projects.
-            </p>
-            <p>
-              <strong style="color: var(--cream); text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em; display: block; margin-bottom: 5px;">Architectural Communication</strong>
-              This project showcases my capability to effectively translate complex architectural ideas, spatial data, and design philosophies into a highly structured, clear, and compelling poster presentation.
-            </p>
-          </div>
-
-        </div>
-
+        <span>05</span><strong>Diagrams &amp; Presentation</strong><small>Layout / Visual Communication</small>
       </div>
-
     </div>
-
   </div>
-
-  <div class="arch-placeholder reveal">
-
-    <h3>
-      SELECTED<br>
-      ARCHITECTURE<br>
-      PROJECTS.
-    </h3>
-
-    <p>
-      Architectural projects, drawings, diagrams, visualizations and case studies will be added here.
-    </p>
-
+  <div class="project-section">
+    <div class="section-top"><span>Selected Architecture Projects</span><span>Case Studies</span></div>
+    <div id="architecture-projects" class="project-grid" aria-live="polite"></div>
   </div>
 
 </section>
+
 
 <!-- =========================================================
      CONTACT
@@ -3281,6 +3233,67 @@ document
 </script>
 
 
+<script>
+
+/* Projects are managed in Pages CMS via projects.json. */
+(() => {
+  const node = (tag, cls, value) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (value !== undefined) el.textContent = value;
+    return el;
+  };
+  const image = (path, alt) => {
+    if (typeof path !== 'string' || !path.trim()) return null;
+    let url;
+    try { url = new URL(path.replace(/^\/(?!\/)/, ''), document.baseURI); } catch { return null; }
+    if (!['https:', 'http:', 'file:'].includes(url.protocol)) return null;
+    const img = node('img'); img.src = url.href; img.alt = alt; img.loading = 'lazy';
+    return img;
+  };
+  function card(project) {
+    const title = String(project.title || 'Untitled project');
+    const article = node('article','project-card');
+    const cover = image(project.cover, title);
+    if (cover) { const wrap = node('div','project-cover'); wrap.append(cover); article.append(wrap); }
+    article.append(node('div','project-meta',[project.category, project.year, project.client].filter(Boolean).join(' / ')),node('h3','',title));
+    if (project.description) article.append(node('p','',project.description));
+    const gallery = Array.isArray(project.gallery) ? project.gallery : [];
+    if (gallery.length || project.concept || project.software) {
+      const detail = node('details'); detail.append(node('summary','','View project'));
+      if (project.concept) detail.append(node('p','',project.concept));
+      if (project.software) detail.append(node('p','','Software: '+project.software));
+      const grid = node('div','project-gallery');
+      gallery.forEach((path,i) => { const img = image(path,title+' — image '+(i+1)); if(img) grid.append(img); });
+      if (grid.childElementCount) detail.append(grid);
+      article.append(detail);
+    }
+    return article;
+  }
+  function render(id, projects, heading, message) {
+    const grid = document.getElementById(id); grid.replaceChildren();
+    if (projects.length) projects.forEach(project => grid.append(card(project)));
+    else { const empty = node('div','project-empty'); empty.append(node('h3','',heading),node('p','',message)); grid.append(empty); }
+  }
+  async function load() {
+    try {
+      const response = await fetch('./projects.json',{cache:'no-cache'});
+      if (!response.ok) throw Error('HTTP '+response.status);
+      const data = await response.json();
+      if (!Array.isArray(data)) throw Error('Expected project list');
+      const projects = data.filter(p => p && p.visible !== false).sort((a,b) => (Number(a.order)||0)-(Number(b.order)||0));
+      const architecture = p => p.category === 'Architecture' || p.category === 'Interior Design';
+      render('selected-projects',projects.filter(p => !architecture(p) || p.featured === true),'SELECTED PROJECTS.','New projects will be added here.');
+      render('architecture-projects',projects.filter(architecture),'SELECTED ARCHITECTURE PROJECTS.','New architectural projects will be added here.');
+    } catch(error) {
+      console.error('Could not load portfolio projects:',error);
+      for(const id of ['selected-projects','architecture-projects']) render(id,[],'PROJECTS.','Projects could not be loaded. Please try again later.');
+    }
+  }
+  load();
+})();
+
+</script>
 </body>
 
 </html>
