@@ -1,15 +1,16 @@
 [
   {
-    "title": "KOAG Social Housing Presentation",
-    "category": "Architecture",
-    "cover": "image_GJeN6n.png",
-    "gallery": [],
-    "description": "An academic presentation board created as part of the Housing Course at university, demonstrating the ability to research, analyze, and visually breakdown large-scale residential projects.",
-    "concept": "Architectural Communication: This project showcases my capability to effectively translate complex architectural ideas, spatial data, and design philosophies into a highly structured, clear, and compelling poster presentation.",
-    "year": "",
-    "client": "",
-    "software": "",
-    "featured": false,
+    "title": "Test Project 01",
+    "category": "Brand Identity",
+    "cover": "/images/projects/screenshot-2294.tif",
+    "gallery": [
+      "/images/projects/screenshot-2294.tif",
+      "/images/projects/screenshot-4088.tif"
+    ],
+    "description": "This is a test project.",
+    "concept": "Testing CMS integration.",
+    "year": "2026",
+    "featured": true,
     "visible": true,
     "order": 1
   }
