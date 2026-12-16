@@ -22,5 +22,36 @@
     "featured": true,
     "visible": true,
     "order": 1
+  },
+  {
+    "title": "HONEY BEAR",
+    "category": "Brand Identity",
+    "cover": "/images/projects/honey-bear-01.webp",
+    "gallery": [
+      "/images/projects/honey-bear-brand-01.webp",
+      "/images/projects/honey-bear-brand-02.webp",
+      "/images/projects/honey-bear-brand-03.webp",
+      "/images/projects/honey-bear-brand-04.webp",
+      "/images/projects/honey-bear-brand-05.webp",
+      "/images/projects/honey-bear-brand-06.webp",
+      "/images/projects/honey-bear-brand-07.webp",
+      "/images/projects/honey-bear-brand-08.webp",
+      "/images/projects/honey-bear-brand-09.webp",
+      "/images/projects/honey-bear-brand-10.webp",
+      "/images/projects/honey-bear-brand-11.webp",
+      "/images/projects/honey-bear-brand-12.webp",
+      "/images/projects/honey-bear-brand-13.webp",
+      "/images/projects/honey-bear-brand-14.webp",
+      "/images/projects/honey-bear-brand-15.webp",
+      "/images/projects/honey-bear-brand-16.webp"
+    ],
+    "description": "A comprehensive brand identity exploration for Honey Bear Convenience Store in Ashburn, Georgia, USA. The project presents four distinct creative directions, combining expressive typography, mascot illustration, and American heritage aesthetics with retail mockups and brand applications.",
+    "concept": "Inspired by Southern American hospitality, vintage roadside signage, and the natural warmth of honey, the project explores four visual interpretations of the Honey Bear brand.\n\nEach direction expresses a unique personality through distinctive lettering, character illustration, and graphic composition. A cohesive palette of forest green, honey gold, warm cream, and earthy brown reinforces warmth, authenticity, and familiarity across the four design concepts.",
+    "year": "2026",
+    "client": "Honey Bear — 754 E Washington Ave, Ashburn, GA, USA",
+    "software": "Adobe Illustrator, Adobe Photoshop",
+    "featured": true,
+    "visible": false,
+    "order": 2
   }
 ]
