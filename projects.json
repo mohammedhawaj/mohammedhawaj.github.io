@@ -51,7 +51,7 @@
     "client": "Honey Bear — 754 E Washington Ave, Ashburn, GA, USA",
     "software": "Adobe Illustrator, Adobe Photoshop",
     "featured": true,
-    "visible": false,
+    "visible": true,
     "order": 3
   },
   {
