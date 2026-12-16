@@ -2,10 +2,9 @@
   {
     "title": "Test Project 01",
     "category": "Brand Identity",
-    "cover": "/images/projects/screenshot-2294.tif",
+    "cover": "/images/projects/screenshot-82.png",
     "gallery": [
-      "/images/projects/screenshot-2294.tif",
-      "/images/projects/screenshot-4088.tif"
+      "/images/projects/screenshot-89.png"
     ],
     "description": "This is a test project.",
     "concept": "Testing CMS integration.",
