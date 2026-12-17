@@ -13,6 +13,7 @@
   <link rel="canonical" href="https://mohammedhawaj.github.io/">
   <title>Mohammed Hawaj — Graphic Design & Architecture</title>
   <link rel="stylesheet" href="style.css">
+  <script src="navigation.js" defer></script>
   <script src="project-renderer.js" defer></script>
   <script src="app.js" defer></script>
   <noscript><style>.header .menu{display:none}.header{flex-wrap:wrap;gap:12px;padding-block:12px}.fallback-nav{flex-wrap:wrap}</style></noscript>
@@ -20,12 +21,13 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="header wrap" id="top">
-    <a class="brand" href="#top" aria-label="Mohammed Hawaj, home"><span class="brand-wordmark" aria-hidden="true"><span>Mohammed</span><span>Hawaj</span></span></a>
+    <a class="brand" href="#top" aria-label="Mohammed Hawaj, home"><span class="brand-wordmark" aria-hidden="true"><span class="wordmark-layer"><span>Mohammed</span><span>Hawaj</span></span></span></a>
     <div class="header-actions"><a class="header-contact" href="#contact">Get in touch ↗</a><button class="menu" type="button" aria-expanded="false" aria-controls="navigation"><span>Menu</span><i aria-hidden="true"></i></button></div>
     <dialog class="nav-drawer" id="navigation" aria-label="Site navigation">
       <div class="drawer-head"><span class="eyebrow">Navigation</span><button class="drawer-close" type="button" aria-label="Close menu">×</button></div>
       <nav aria-label="Main navigation"><a href="#top">Home <span>01</span></a><a href="#services-title">Services <span>02</span></a><a href="#work">Projects <span>03</span></a><a href="#about">About <span>04</span></a><a href="#contact">Contact <span>05</span></a></nav>
       <div class="drawer-links"><a href="#graphic-design" data-select="graphic">Graphic Design</a><a href="#architecture" data-select="architecture">Architecture</a><a href="#work" data-select="integrated">Integrated Design</a></div>
+      <button class="motion-toggle drawer-motion" type="button" aria-pressed="false">Pause motion</button>
     </dialog>
     <noscript><nav class="fallback-nav" aria-label="Site navigation"><a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav></noscript>
   </header>
@@ -33,31 +35,30 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="orbit-field" aria-hidden="true"><div class="orbit orbit-outer"><i></i></div><div class="orbit orbit-middle"><i></i></div><div class="orbit orbit-inner"><i></i></div><span class="orbit-core"></span></div>
       <div class="hero-content wrap">
-        <p class="eyebrow"><span class="dot"></span> Design portfolio</p>
-        <h1 id="hero-title">MOHAMMED<br>HAWAJ</h1>
+        <p class="eyebrow welcome"><span class="dot"></span> Welcome to My Portfolio</p>
+        <h1 id="hero-title"><button class="name-play" type="button" aria-label="Mohammed Hawaj, animate the letters"><span class="name-line" aria-hidden="true"><span>M</span><span>O</span><span>H</span><span>A</span><span>M</span><span>M</span><span>E</span><span>D</span></span><span class="name-line" aria-hidden="true"><span>H</span><span>A</span><span>W</span><span>A</span><span>J</span></span></button></h1>
         <div class="hero-meta"><p class="discipline">Graphic Designer &amp; Architect</p><span class="hero-separator" aria-hidden="true"></span><span class="rotating-label" aria-hidden="true">Identity</span></div>
         <div class="ticker" aria-label="Design services">
           <span class="sr-only">Graphic Design, Architecture, Integrated Design, Brand Identity, Interior Design</span>
           <div class="ticker-window"><div class="ticker-track" aria-hidden="true"><span>Graphic Design ✦　 Architecture ✦　 Integrated Design ✦　 Brand Identity ✦　 Interior Design ✦　</span><span>Graphic Design ✦　 Architecture ✦　 Integrated Design ✦　 Brand Identity ✦　 Interior Design ✦　</span></div></div>
-          <button class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animation">Ⅱ</button>
         </div>
-        <div class="hero-bottom"><span>Portfolio © Mohammed Hawaj</span><a href="#work">Explore work <span aria-hidden="true">↘</span></a></div>
+        <div class="hero-bottom"><span>Click or tap the name to play</span><a href="#work">Explore work <span aria-hidden="true">↘</span></a></div>
       </div>
     </section>
     <section class="services-strip section wrap" aria-labelledby="services-title">
       <div class="section-heading"><div><p class="eyebrow"><span class="index">01</span> Creative practice</p><h2 id="services-title">Design disciplines</h2></div><p class="section-note">Explore by discipline</p></div>
       <div class="service-cards">
         <a class="service-card" href="#work" data-select="graphic">
-          <svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M24 72C30 22 88 18 96 62M24 72L60 36L96 62M60 36V80"/><path d="M18 66h12v12H18zM54 30h12v12H54zM90 56h12v12H90z" fill="var(--paper)"/><circle cx="60" cy="80" r="4"/></svg>
-          <div><span class="eyebrow">01 / Visual</span><h3>Graphic Design</h3><p>Identity, typography and visual communication.</p></div><span class="service-arrow" aria-hidden="true">↗</span>
+          <img class="service-art" src="icons/graphic.svg" alt="" width="160" height="120">
+          <div><span class="eyebrow">01 / Visual</span><h3>Graphic Design</h3><p>Identity, typography and visual communication.</p></div><span class="service-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19L19 5M7 5h12v12"/></svg></span>
         </a>
         <a class="service-card" href="#work" data-select="architecture">
-          <svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 76L60 90L103 70L60 56zM27 72V35L60 20L92 32V73M27 35L60 48L92 32M60 48V87M38 40V76M49 45V81M72 43V81M82 38V76"/><path d="M17 76V82L60 96L103 76V70"/></svg>
-          <div><span class="eyebrow">02 / Spatial</span><h3>Architecture</h3><p>Space, form and architectural visualization.</p></div><span class="service-arrow" aria-hidden="true">↗</span>
+          <img class="service-art" src="icons/architecture.svg" alt="" width="160" height="120">
+          <div><span class="eyebrow">02 / Spatial</span><h3>Architecture</h3><p>Space, form and architectural visualization.</p></div><span class="service-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19L19 5M7 5h12v12"/></svg></span>
         </a>
         <a class="service-card" href="#work" data-select="integrated">
-          <svg viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 36L59 16L100 36L60 58zM20 36V66L60 88L100 66V36M60 58V88M31 68V45L49 55V78M70 62L90 51V68L70 79z"/><circle cx="60" cy="36" r="9"/><path d="M55 36h10M60 31v10"/></svg>
-          <div><span class="eyebrow">03 / Integrated</span><h3>Integrated Design</h3><p>Interior spaces and brand identity together.</p></div><span class="service-arrow" aria-hidden="true">↗</span>
+          <img class="service-art" src="icons/integrated.svg" alt="" width="160" height="120">
+          <div><span class="eyebrow">03 / Integrated</span><h3>Integrated Design</h3><p>Interior spaces and brand identity together.</p></div><span class="service-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19L19 5M7 5h12v12"/></svg></span>
         </a>
       </div>
     </section>
@@ -79,6 +80,8 @@
     </section>
     <section class="endorsements section wrap" aria-labelledby="endorsement-title"><p class="eyebrow"><span class="index">04</span> Endorsements</p><h2 id="endorsement-title">What They Say</h2><div class="quotes">{{QUOTES}}</div></section>
   </main>
-  <footer class="footer" id="contact"><div class="wrap"><p class="eyebrow">05 / Contact</p><h2>Let’s work together.</h2><a class="primary" href="mailto:mohammed2003hawaj2003@gmail.com">Say hello ↗</a><div class="socials"><a href="https://sy.linkedin.com/in/mohammed-hawaj-6a82691b6">LinkedIn ↗</a><a href="https://www.instagram.com/arch__moo">Instagram ↗</a><a href="https://www.facebook.com/share/19Y4QxVGUS/?mibextid=wwXIfr">Facebook ↗</a><a href="https://wa.me/963957854313">WhatsApp ↗</a><a href="mailto:mohammed2003hawaj2003@gmail.com">Email ↗</a><a href="#top">Back to top ↑</a></div><p class="copyright">© Mohammed Hawaj</p></div></footer>
+  <footer class="footer" id="contact"><div class="wrap"><p class="eyebrow">05 / Contact</p><h2>Let’s work together.</h2><p class="contact-intro">Have a project in mind? Choose how you’d like to get in touch.</p>
+    <div class="contact-cards"><a class="contact-card featured-contact" href="mailto:mohammed2003hawaj2003@gmail.com"><span>Email ↗</span><strong>Send an email</strong><small>mohammed2003hawaj2003@gmail.com</small></a><a class="contact-card" href="https://wa.me/963957854313"><span>WhatsApp ↗</span><strong>Start a chat</strong><small>+963 957 854 313</small></a></div>
+    <div class="socials"><a href="https://sy.linkedin.com/in/mohammed-hawaj-6a82691b6">LinkedIn ↗</a><a href="https://www.instagram.com/arch__moo">Instagram ↗</a><a href="https://www.facebook.com/share/19Y4QxVGUS/?mibextid=wwXIfr">Facebook ↗</a><a href="#top">Back to top ↑</a></div><p class="copyright">© Mohammed Hawaj</p></div></footer>
 </body>
 </html>

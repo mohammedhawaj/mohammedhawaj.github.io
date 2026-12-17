@@ -12,6 +12,7 @@ content:
     list: true
     fields:
       - {name: title, label: Project Name, type: string, required: true}
+      - {name: slug, label: URL name, type: string, description: Optional stable name for the project URL.}
       - name: category
         label: Category
         type: select
