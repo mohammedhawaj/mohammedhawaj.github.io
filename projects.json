@@ -83,5 +83,13 @@
     "featured": true,
     "visible": true,
     "order": 2
+  },
+  {
+    "title": "FOODY'S — Retail Interior Design & Spatial Experience",
+    "category": "Architecture",
+    "description": "An interior design and spatial branding proposal for Foody's, a modern convenience and fresh food retail store in Dededo, Guam, USA. Building upon the brand's existing visual identity, the project focuses on interior layout, material selection, custom display fixtures, and 3D visualization to elevate the customer experience.\nDeveloped as part of T Lines Design & Build.",
+    "featured": true,
+    "visible": true,
+    "order": 4
   }
 ]
