@@ -1,0 +1,9 @@
+// Regenerate index.html for static search content and local file previews.
+const fs = require('node:fs');
+const path = require('node:path');
+const {renderProjects, escape} = require('./project-renderer.js');
+const read = name => fs.readFileSync(path.join(__dirname,name),'utf8');
+const data = JSON.parse(read('projects.json'));
+const cards = renderProjects(data);
+const quotes = JSON.parse(read('endorsements.json')).map(q=>`<figure class="quote"><blockquote>${escape(q.quote)}</blockquote><figcaption><strong>${escape(q.name)}</strong><span>${escape(q.role)}</span></figcaption></figure>`).join('\n');
+fs.writeFileSync(path.join(__dirname,'index.html'),read('page-template.html').replace('{{PROJECTS}}',cards).replace('{{PROJECT_DATA}}',JSON.stringify(data).replace(/</g,'\\u003c')).replace('{{QUOTES}}',quotes));

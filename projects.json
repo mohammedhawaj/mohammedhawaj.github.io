@@ -28,14 +28,17 @@
     "software": "Adobe Illustrator, Adobe Photoshop",
     "featured": true,
     "visible": true,
-    "order": 3
+    "order": 3,
+    "disciplines": [
+      "graphic"
+    ]
   },
   {
     "title": "JIMMY’S — Brand Identity & Retail Interior Design",
     "category": "Architecture",
     "cover": "/images/projects/jimmy-s-01.webp",
     "gallery": [
-      "/images/projects/jimmy-s-brand.png",
+      "/images/projects/jimmy-s-brand.webp",
       "/images/projects/1.webp",
       "/images/projects/2.webp",
       "/images/projects/3.webp",
@@ -58,7 +61,12 @@
     "software": "Adobe Illustrator, Adobe Photoshop, AutoCAD, SketchUp, Lumion",
     "featured": true,
     "visible": true,
-    "order": 1
+    "order": 1,
+    "disciplines": [
+      "architecture",
+      "graphic",
+      "integrated"
+    ]
   },
   {
     "title": "KWIK WAY — Brand Identity & Environmental Graphics",
@@ -82,6 +90,9 @@
     "software": "Adobe Illustrator, Adobe Photoshop",
     "featured": true,
     "visible": true,
-    "order": 2
+    "order": 2,
+    "disciplines": [
+      "graphic"
+    ]
   }
 ]

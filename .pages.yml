@@ -18,6 +18,12 @@ content:
         required: true
         options:
           values: [Brand Identity, Graphic Design, Retail Graphics, Packaging, Architecture, Interior Design, Visualization, Other]
+      - name: disciplines
+        label: Project filters
+        type: select
+        options:
+          multiple: true
+          values: [{value: graphic, label: Graphic Design}, {value: architecture, label: Architecture}, {value: integrated, label: Integrated Design}]
       - {name: cover, label: Cover Image, type: image}
       - name: gallery
         label: Project Gallery
