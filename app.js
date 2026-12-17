@@ -12,6 +12,9 @@ document.querySelectorAll('[data-select]').forEach(link => {
   link.addEventListener('click', () => selectFilter(link.dataset.select));
 });
 const projectGrid = document.querySelector('.projects');
+const initialProjects = JSON.parse(document.querySelector('#project-data').textContent);
+projectGrid.innerHTML = ProjectRenderer.renderProjects(initialProjects);
+if (filters.some(button => button.dataset.filter === initialFilter)) selectFilter(initialFilter);
 const initialFilter = new URLSearchParams(location.search).get('filter');
 if (filters.some(button => button.dataset.filter === initialFilter)) selectFilter(initialFilter);
 
@@ -22,8 +25,8 @@ if (location.protocol === 'https:' || location.protocol === 'http:') {
     .then(response => { if (!response.ok) throw Error('Project data unavailable'); return response.json(); })
     .then(data => {
       if (!Array.isArray(data)) return;
-      const initial = JSON.parse(document.querySelector('#project-data').textContent);
-      if (JSON.stringify(data) === JSON.stringify(initial)) return;
+
+
       const selected = document.querySelector('[data-filter][aria-pressed="true"]')?.dataset.filter || 'all';
       projectGrid.innerHTML = ProjectRenderer.renderProjects(data);
       selectFilter(selected);
@@ -156,3 +159,31 @@ document.querySelectorAll('.service-card, .quote').forEach(card => {
     card.style.removeProperty('--pointer-x'); card.style.removeProperty('--pointer-y');
   });
 });
+
+document.querySelectorAll('.discipline-row').forEach(card => {
+  card.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || paused || motionPreference.matches) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--pointer-x', ((e.clientX-r.left)/r.width*100)+'%');
+    card.style.setProperty('--pointer-y', ((e.clientY-r.top)/r.height*100)+'%');
+  });
+  card.addEventListener('pointerleave', () => { card.style.removeProperty('--pointer-x'); card.style.removeProperty('--pointer-y'); });
+});
+const portraitFrames = [...document.querySelectorAll('.profile-frames img')];
+const portraitButtons = [...document.querySelectorAll('[data-portrait]')];
+let portraitIndex = 0, portraitTimer;
+function showPortrait(index) {
+  portraitIndex = index;
+  portraitFrames.forEach((img,i) => { img.classList.toggle('active',i===index); img.setAttribute('aria-hidden',String(i!==index)); });
+  portraitButtons.forEach((button,i) => button.setAttribute('aria-pressed',String(i===index)));
+}
+function schedulePortraits() {
+  clearInterval(portraitTimer);
+  if (!paused && !motionPreference.matches && portraitFrames.length>1) {
+    portraitTimer=setInterval(()=>{ if (!document.hidden) showPortrait((portraitIndex+1)%portraitFrames.length); },5000);
+  }
+}
+portraitButtons.forEach((button,i)=>button.addEventListener('click',()=>{showPortrait(i); schedulePortraits();}));
+document.addEventListener('motionchange',schedulePortraits);
+motionPreference.addEventListener('change',schedulePortraits);
+if (portraitFrames.length) { showPortrait(0); schedulePortraits(); }
