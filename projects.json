@@ -1,29 +1,5 @@
 [
   {
-    "title": "KWIK WAY",
-    "category": "Brand Identity",
-    "cover": "/images/projects/kwik-way-01.webp",
-    "gallery": [
-      "/images/projects/kwik-way-02.webp",
-      "/images/projects/kwik-way-03.webp",
-      "/images/projects/kwik-way-04.webp",
-      "/images/projects/kwik-way-05.webp",
-      "/images/projects/kwik-way-06.webp",
-      "/images/projects/kwik-way-07.webp",
-      "/images/projects/kwik-way-08.webp",
-      "/images/projects/kwik-way-09.webp",
-      "/images/projects/kwik-way-10.webp"
-    ],
-    "description": "A visual identity and retail branding project for KWIK WAY, a modern fuel and convenience retail brand based in Greencastle, Indiana, USA. The project translates the brand’s values of speed, convenience, and freshness into a cohesive visual experience across signage, fuel station branding, storefront graphics, and retail environments.",
-    "concept": "Inspired by forward motion, road markings, and directional geometry, the visual identity communicates speed, progress, and efficiency. Bold typography, dynamic angular elements, and a high-contrast palette of lime green, black, and silver create a distinctive and energetic brand presence.\n\nBuilt around the tagline “The Easy Way,” the design connects graphic identity with the physical retail environment, reinforcing a seamless experience for people on the move.",
-    "year": "2026",
-    "client": "KWIK WAY — 1609 US-40, Greencastle, IN 46135, USA",
-    "software": "Adobe Illustrator, Adobe Photoshop",
-    "featured": true,
-    "visible": true,
-    "order": 2
-  },
-  {
     "title": "HONEY BEAR",
     "category": "Brand Identity",
     "cover": "/images/projects/honey-bear-01.webp",
@@ -57,6 +33,24 @@
   {
     "title": "JIMMY’S — Brand Identity & Retail Interior Design",
     "category": "Architecture",
+    "cover": "/images/projects/jimmy-s-01.webp",
+    "gallery": [
+      "/images/projects/jimmy-s-brand.png",
+      "/images/projects/1.webp",
+      "/images/projects/2.webp",
+      "/images/projects/3.webp",
+      "/images/projects/4.webp",
+      "/images/projects/jimmy-s-02.webp",
+      "/images/projects/jimmy-s-03.webp",
+      "/images/projects/jimmy-s-04.webp",
+      "/images/projects/jimmy-s-05.webp",
+      "/images/projects/jimmy-s-06.webp",
+      "/images/projects/jimmy-s-07.webp",
+      "/images/projects/jimmy-s-08.webp",
+      "/images/projects/jimmy-s-09.webp",
+      "/images/projects/jimmy-s-10.webp",
+      "/images/projects/jimmy-s-11.webp"
+    ],
     "description": "An integrated retail design proposal for JIMMY’S Smoke Shop in New Britain, Connecticut, USA. The project encompasses brand identity development, architectural planning, interior design, environmental graphics, and 3D visualization, creating a cohesive connection between visual identity and physical space.\n\nDeveloped as part of T Lines Design & Build.",
     "concept": "Inspired by 1950s Americana and classic American roadside culture, the design brings nostalgic visual elements into a contemporary retail environment.\n\nBold red accents, deep navy tones, warm wood finishes, checkerboard patterns, vintage signage, and suspended metal structures establish a distinctive visual and spatial identity.\n\nThe design integrates functional zoning, customer circulation, merchandise displays, lighting, and branded environmental graphics to balance commercial functionality with a memorable retail experience.",
     "year": "2026",
@@ -65,5 +59,29 @@
     "featured": true,
     "visible": true,
     "order": 1
+  },
+  {
+    "title": "KWIK WAY",
+    "category": "Brand Identity",
+    "cover": "/images/projects/kwik-way-01.webp",
+    "gallery": [
+      "/images/projects/kwik-way-02.webp",
+      "/images/projects/kwik-way-03.webp",
+      "/images/projects/kwik-way-04.webp",
+      "/images/projects/kwik-way-05.webp",
+      "/images/projects/kwik-way-06.webp",
+      "/images/projects/kwik-way-07.webp",
+      "/images/projects/kwik-way-08.webp",
+      "/images/projects/kwik-way-09.webp",
+      "/images/projects/kwik-way-10.webp"
+    ],
+    "description": "A visual identity and retail branding project for KWIK WAY, a modern fuel and convenience retail brand based in Greencastle, Indiana, USA. The project translates the brand’s values of speed, convenience, and freshness into a cohesive visual experience across signage, fuel station branding, storefront graphics, and retail environments.",
+    "concept": "Inspired by forward motion, road markings, and directional geometry, the visual identity communicates speed, progress, and efficiency. Bold typography, dynamic angular elements, and a high-contrast palette of lime green, black, and silver create a distinctive and energetic brand presence.\n\nBuilt around the tagline “The Easy Way,” the design connects graphic identity with the physical retail environment, reinforcing a seamless experience for people on the move.",
+    "year": "2026",
+    "client": "KWIK WAY — 1609 US-40, Greencastle, IN 46135, USA",
+    "software": "Adobe Illustrator, Adobe Photoshop",
+    "featured": true,
+    "visible": true,
+    "order": 2
   }
 ]
