@@ -1,7 +1,7 @@
 [
   {
     "title": "HONEY BEAR — Multi-Concept Brand Identity & Mascot",
-    "category": "Brand Identity",
+    "category": "Graphic Design",
     "cover": "/images/projects/honey-bear-01.webp",
     "gallery": [
       "/images/projects/honey-bear-brand-01.webp",
@@ -28,14 +28,11 @@
     "software": "Adobe Illustrator, Adobe Photoshop",
     "featured": true,
     "visible": true,
-    "order": 3,
-    "disciplines": [
-      "graphic"
-    ]
+    "order": 3
   },
   {
     "title": "JIMMY’S — Brand Identity & Retail Interior Design",
-    "category": "Architecture",
+    "category": "Integrated Design",
     "cover": "/images/projects/jimmy-s-01.webp",
     "gallery": [
       "/images/projects/jimmy-s-brand.webp",
@@ -61,16 +58,11 @@
     "software": "Adobe Illustrator, Adobe Photoshop, AutoCAD, SketchUp, Lumion",
     "featured": true,
     "visible": true,
-    "order": 1,
-    "disciplines": [
-      "architecture",
-      "graphic",
-      "integrated"
-    ]
+    "order": 1
   },
   {
     "title": "KWIK WAY — Brand Identity & Environmental Graphics",
-    "category": "Brand Identity",
+    "category": "Graphic Design",
     "cover": "/images/projects/kwik-way-01.webp",
     "gallery": [
       "/images/projects/kwik-way-02.webp",
@@ -90,9 +82,6 @@
     "software": "Adobe Illustrator, Adobe Photoshop",
     "featured": true,
     "visible": true,
-    "order": 2,
-    "disciplines": [
-      "graphic"
-    ]
+    "order": 2
   }
 ]
