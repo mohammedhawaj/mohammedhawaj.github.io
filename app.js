@@ -14,7 +14,6 @@ document.querySelectorAll('[data-select]').forEach(link => {
 const projectGrid = document.querySelector('.projects');
 const initialProjects = JSON.parse(document.querySelector('#project-data').textContent);
 projectGrid.innerHTML = ProjectRenderer.renderProjects(initialProjects);
-if (filters.some(button => button.dataset.filter === initialFilter)) selectFilter(initialFilter);
 const initialFilter = new URLSearchParams(location.search).get('filter');
 if (filters.some(button => button.dataset.filter === initialFilter)) selectFilter(initialFilter);
 
@@ -89,7 +88,7 @@ function animateLetters(time) {
       const dx = letter.cx - pointer.x;
       const dy = letter.cy - pointer.y;
       const distance = Math.hypot(dx, dy);
-      const force = Math.max(0, 1 - distance / 145);
+      const force = Math.max(0, 1 - distance / proximityRadius);
       if (force) {
         tx = (dx / (distance || 1) || .35) * 42 * force;
         ty = (dy / (distance || 1) || -1) * 32 * force;
@@ -111,7 +110,7 @@ function animateLetters(time) {
       letter.element.style.transform = '';
     }
   });
-  if (moving || pointer) frame = requestAnimationFrame(animateLetters);
+  if (moving) frame = requestAnimationFrame(animateLetters);
   else lastTime = 0;
 }
 function startLetters() {
@@ -119,12 +118,31 @@ function startLetters() {
 }
 measureLetters();
 window.addEventListener('resize', measureLetters);
-nameButton.addEventListener('pointermove', event => {
+if (document.fonts) document.fonts.ready.then(measureLetters);
+// Respond before the mouse reaches the name itself.
+const proximityRadius = 170;
+document.addEventListener('pointermove', event => {
   if (event.pointerType !== 'mouse' || paused || motionPreference.matches) return;
-  pointer = {x: event.pageX, y: event.pageY};
+  const x = event.pageX, y = event.pageY;
+  const nearby = letters.some(letter => Math.hypot(letter.cx - x, letter.cy - y) < proximityRadius);
+  if (nearby) {
+    pointer = {x, y};
+    startLetters();
+  } else if (pointer) {
+    pointer = null;
+    startLetters();
+  }
+}, {passive: true});
+function releasePointer() {
+  if (!pointer) return;
+  pointer = null;
   startLetters();
+}
+document.addEventListener('pointerout', event => {
+  if (!event.relatedTarget) releasePointer();
 });
-nameButton.addEventListener('pointerleave', () => { pointer = null; });
+window.addEventListener('blur', releasePointer);
+window.addEventListener('scroll', releasePointer, {passive: true});
 nameButton.addEventListener('click', () => {
   if (paused || motionPreference.matches) return;
   pointer = null;
@@ -169,21 +187,38 @@ document.querySelectorAll('.discipline-row').forEach(card => {
   });
   card.addEventListener('pointerleave', () => { card.style.removeProperty('--pointer-x'); card.style.removeProperty('--pointer-y'); });
 });
-const portraitFrames = [...document.querySelectorAll('.profile-frames img')];
-const portraitButtons = [...document.querySelectorAll('[data-portrait]')];
-let portraitIndex = 0, portraitTimer;
-function showPortrait(index) {
-  portraitIndex = index;
-  portraitFrames.forEach((img,i) => { img.classList.toggle('active',i===index); img.setAttribute('aria-hidden',String(i!==index)); });
-  portraitButtons.forEach((button,i) => button.setAttribute('aria-pressed',String(i===index)));
-}
-function schedulePortraits() {
-  clearInterval(portraitTimer);
-  if (!paused && !motionPreference.matches && portraitFrames.length>1) {
-    portraitTimer=setInterval(()=>{ if (!document.hidden) showPortrait((portraitIndex+1)%portraitFrames.length); },5000);
+// Respond to the pointer with a subtle portrait tilt and a moving highlight.
+const about = document.querySelector('.about');
+const portrait = document.querySelector('.profile-portrait');
+function resetProfileMotion() {
+  about.classList.remove('profile-near');
+  for (const property of ['--tilt-x', '--tilt-y', '--light-x', '--light-y']) {
+    portrait.style.removeProperty(property);
   }
 }
-portraitButtons.forEach((button,i)=>button.addEventListener('click',()=>{showPortrait(i); schedulePortraits();}));
-document.addEventListener('motionchange',schedulePortraits);
-motionPreference.addEventListener('change',schedulePortraits);
-if (portraitFrames.length) { showPortrait(0); schedulePortraits(); }
+document.addEventListener('pointermove', event => {
+  if (event.pointerType !== 'mouse' || paused || motionPreference.matches) return;
+  const area = about.getBoundingClientRect();
+  const margin = 80;
+  if (event.clientX < area.left - margin || event.clientX > area.right + margin ||
+      event.clientY < area.top - margin || event.clientY > area.bottom + margin) {
+    if (about.classList.contains('profile-near')) resetProfileMotion();
+    return;
+  }
+  about.classList.add('profile-near');
+  const rect = portrait.getBoundingClientRect();
+  const clamp = value => Math.max(0, Math.min(1, value));
+  const x = clamp((event.clientX - rect.left) / rect.width);
+  const y = clamp((event.clientY - rect.top) / rect.height);
+  portrait.style.setProperty('--tilt-x', `${(0.5 - y) * 8}deg`);
+  portrait.style.setProperty('--tilt-y', `${(x - 0.5) * 8}deg`);
+  portrait.style.setProperty('--light-x', `${x * 100}%`);
+  portrait.style.setProperty('--light-y', `${y * 100}%`);
+}, {passive: true});
+document.addEventListener('pointerout', event => {
+  if (!event.relatedTarget) resetProfileMotion();
+});
+window.addEventListener('scroll', resetProfileMotion, {passive: true});
+window.addEventListener('blur', resetProfileMotion);
+document.addEventListener('motionchange', resetProfileMotion);
+motionPreference.addEventListener('change', resetProfileMotion);

@@ -336,13 +336,20 @@ body:has(.nav-drawer[open]) { overflow: hidden; }
 .discipline-row::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; background: radial-gradient(circle at var(--pointer-x, 50%) var(--pointer-y, 50%), #fff9, transparent 65%); transition: opacity .3s; }
 .discipline-row:hover, .discipline-row:focus-within { transform: translateY(-3px); border-color: var(--accent); background: #e5d9ce; }
 .discipline-row:hover::before { opacity: 1; }
-.profile-carousel { position: relative; overflow: hidden; }
-.profile-frames { position: relative; aspect-ratio: 4/5; overflow: hidden; background: #ddd7cb; }
-.profile-frames img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.035); transition: opacity .7s ease, transform 1.4s ease; }
-.profile-frames img.active { opacity: 1; transform: scale(1); }
-.profile-controls { display: flex; gap: 8px; padding-top: 10px; }
-.profile-controls button { border: 1px solid var(--line); padding: 8px 13px; font-size: 12px; cursor: pointer; }
-.profile-controls button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+.profile-portrait { position: relative; perspective: 1000px; }
+.portrait-surface { position: relative; overflow: hidden; aspect-ratio: 4/5; background: #ddd7cb; transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform .35s ease-out; }
+.portrait-surface img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .65s ease-out; }
+.portrait-surface::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--light-x, 50%) var(--light-y, 50%), #fff5, transparent 55%); opacity: 0; transition: opacity .4s ease; }
+.about-copy h2 { position: relative; width: fit-content; }
+.about-copy h2::after { content: ""; position: absolute; left: 0; bottom: -7px; height: 2px; width: 100%; background: #b66e79; transform: scaleX(0); transform-origin: left; transition: transform .45s ease; }
+.about-copy > p:not(.eyebrow) { transition: transform .4s ease; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .profile-near .portrait-surface img { transform: scale(1.045); }
+  .profile-near .portrait-surface::after { opacity: .55; }
+  .profile-near .about-copy h2::after { transform: scaleX(1); }
+  .profile-near .about-copy > p:not(.eyebrow) { transform: translateX(3px); }
+}
+.motion-paused .portrait-surface, .motion-paused .portrait-surface img, .motion-paused .portrait-surface::after, .motion-paused .about-copy h2::after, .motion-paused .about-copy > p { transition: none; }
 .contact-cards { grid-template-columns: repeat(5, minmax(0,1fr)); }
 .contact-card { align-content: start; padding: clamp(15px, 2vw, 32px); min-height: 130px; }
 .contact-card strong { font-size: clamp(19px, 1.8vw, 30px); }
@@ -350,4 +357,4 @@ body:has(.nav-drawer[open]) { overflow: hidden; }
 .contact-card:hover, .contact-card:focus-visible { transform: translateY(-3px); }
 @media (max-width: 1000px) { .contact-cards { grid-template-columns: repeat(3,minmax(0,1fr)); } }
 @media (max-width: 650px) { .contact-cards { grid-template-columns: repeat(2,minmax(0,1fr)); } .discipline-row { padding: 18px 12px; } }
-@media (prefers-reduced-motion: reduce) { .profile-frames img, .discipline-row, .contact-card { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .portrait-surface, .portrait-surface img, .portrait-surface::after, .about-copy h2::after, .about-copy > p, .discipline-row, .contact-card { transition: none; } }
