@@ -28,7 +28,7 @@
     "software": "Adobe Illustrator, Adobe Photoshop",
     "featured": true,
     "visible": true,
-    "order": 3
+    "order": 2
   },
   {
     "title": "JIMMY’S — Brand Identity & Retail Interior Design",
@@ -55,7 +55,7 @@
     "software": "Adobe Illustrator, Adobe Photoshop, AutoCAD, SketchUp, Lumion",
     "featured": true,
     "visible": true,
-    "order": 1
+    "order": 5
   },
   {
     "title": "KWIK WAY — Brand Identity & Environmental Graphics",
@@ -79,7 +79,7 @@
     "software": "Adobe Illustrator, Adobe Photoshop",
     "featured": true,
     "visible": true,
-    "order": 2
+    "order": 4
   },
   {
     "title": "FOODY'S — Retail Interior Design & Spatial Experience ",
@@ -103,7 +103,7 @@
     "software": "AutoCAD, SketchUp, Lumion, Adobe Illustrator, Adobe Photoshop",
     "featured": true,
     "visible": true,
-    "order": 4
+    "order": 1
   },
   {
     "title": "MUSTANG MART — Brand Identity & Retail Interior Design",
@@ -126,6 +126,6 @@
     "software": "Adobe Illustrator, Adobe Photoshop",
     "featured": true,
     "visible": true,
-    "order": 5
+    "order": 3
   }
 ]
